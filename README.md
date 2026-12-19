@@ -117,7 +117,7 @@ than truncating silently.
 ## Compilers
 
 CI runs every test on GnuCOBOL 3.1 (Ubuntu 24.04), GnuCOBOL 3.2 and gcobol 16.2
-(Ubuntu 26.10), with expected output checked byte for byte. Two gcobol notes:
+(Ubuntu 26.10), with expected output checked byte for byte. Three gcobol notes:
 
 - gcobol's `DISPLAY` treats `PIC X` as CP1252 and converts it, so UTF-8 text
   from `STD-JSON` prints double-encoded there, though the bytes are right.
@@ -125,6 +125,10 @@ CI runs every test on GnuCOBOL 3.1 (Ubuntu 24.04), GnuCOBOL 3.2 and gcobol 16.2
 - Ubuntu 26.04's gcobol 16 snapshot crashes on a reference modification
   whose offset contains a `FUNCTION` call (`X(FUNCTION MOD(N, 16) + 1:1)`).
   gcobol 16.2 is fixed; cobstd avoids the construct either way.
+- In gcobol 16.2, once a program `CALL`s any subprogram, its floating
+  currency pictures (`PIC $$$,$$9.99`) stop floating and print the `$`
+  signs literally. Use `PIC ZZZ,ZZ9.99` and place the `$` yourself, as
+  cobpkg's `examples/order-report` does.
 
 cobol2rust, ferrobol and ourobol aren't in CI yet. cobstd is built from
 `CALL`ed subprograms: cobol2rust has no `CALL` in its classic backend, `CALL`
