@@ -147,7 +147,7 @@
                    MOVE "<" TO SHOW-OUT(SHOW-K + 1:1)
                    COMPUTE SHOW-H = SHOW-B / 16
                    MOVE HEXD(SHOW-H + 1:1) TO SHOW-OUT(SHOW-K + 2:1)
-      *>           (gcobol 16 crashes on FUNCTION inside a refmod)
+      *>           (gcobol 16 snapshots crash on FUNCTION in a refmod)
                    COMPUTE SHOW-H = FUNCTION MOD(SHOW-B, 16)
                    MOVE HEXD(SHOW-H + 1:1) TO SHOW-OUT(SHOW-K + 3:1)
                    MOVE ">" TO SHOW-OUT(SHOW-K + 4:1)

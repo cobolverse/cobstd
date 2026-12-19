@@ -16,12 +16,12 @@ jobs:
             image: ubuntu:24.04
             packages: gnucobol3
             compiler: gnucobol
-          - name: GnuCOBOL 3.2 (Ubuntu 26.04)
-            image: ubuntu:26.04
+          - name: GnuCOBOL 3.2 (Ubuntu 26.10)
+            image: ubuntu:26.10
             packages: gnucobol3
             compiler: gnucobol
-          - name: gcobol 16 (Ubuntu 26.04)
-            image: ubuntu:26.04
+          - name: gcobol 16.2 (Ubuntu 26.10)
+            image: ubuntu:26.10
             packages: gcobol-16
             compiler: gcobol
     steps:

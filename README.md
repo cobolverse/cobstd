@@ -116,14 +116,15 @@ than truncating silently.
 
 ## Compilers
 
-CI runs every test on GnuCOBOL 3.1 (Ubuntu 24.04), GnuCOBOL 3.2 and gcobol 16
-(Ubuntu 26.04), with expected output checked byte for byte. Two gcobol notes:
+CI runs every test on GnuCOBOL 3.1 (Ubuntu 24.04), GnuCOBOL 3.2 and gcobol 16.2
+(Ubuntu 26.10), with expected output checked byte for byte. Two gcobol notes:
 
 - gcobol's `DISPLAY` treats `PIC X` as CP1252 and converts it, so UTF-8 text
   from `STD-JSON` prints double-encoded there, though the bytes are right.
   The JSON test prints non-ASCII bytes as `<xx>` for that reason.
-- gcobol 16 crashes on a reference modification whose offset contains a
-  `FUNCTION` call (`X(FUNCTION MOD(N, 16) + 1:1)`); cobstd avoids it.
+- Ubuntu 26.04's gcobol 16 snapshot crashes on a reference modification
+  whose offset contains a `FUNCTION` call (`X(FUNCTION MOD(N, 16) + 1:1)`).
+  gcobol 16.2 is fixed; cobstd avoids the construct either way.
 
 cobol2rust, ferrobol and ourobol aren't in CI yet. cobstd is built from
 `CALL`ed subprograms: cobol2rust has no `CALL` in its classic backend, `CALL`
