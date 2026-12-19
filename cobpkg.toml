@@ -1,0 +1,9 @@
+[package]
+name = "cobstd"
+version = "0.1.0"
+description = "A standard library for COBOL: strings, dates, hash maps, sorting and JSON"
+license = "MIT"
+format = "fixed"
+repository = "https://github.com/iladin/cobstd"
+
+[dependencies]

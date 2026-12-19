@@ -1,0 +1,94 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST-DATE.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       COPY DATE OF COBSTD.
+       01 N   PIC -(8)9.
+       PROCEDURE DIVISION.
+           MOVE "ADD-DAYS" TO STD-DATE-OP
+           MOVE 20241230 TO STD-DATE-A
+           MOVE 5 TO STD-DATE-N
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "add-days " STD-DATE-RESULT " " STD-DATE-OK
+           MOVE -60 TO STD-DATE-N
+           MOVE 20240301 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "sub-days " STD-DATE-RESULT
+
+           MOVE "ADD-MONTHS" TO STD-DATE-OP
+           MOVE 20240131 TO STD-DATE-A
+           MOVE 1 TO STD-DATE-N
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "add-months " STD-DATE-RESULT
+           MOVE 20250331 TO STD-DATE-A
+           MOVE -13 TO STD-DATE-N
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "sub-months " STD-DATE-RESULT
+
+           MOVE "DIFF" TO STD-DATE-OP
+           MOVE 20000101 TO STD-DATE-A
+           MOVE 20261219 TO STD-DATE-B
+           CALL "STD-DATE" USING STD-DATE
+           MOVE STD-DATE-N TO N
+           DISPLAY "diff " N
+
+           MOVE "DOW" TO STD-DATE-OP
+           MOVE 20261219 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           MOVE STD-DATE-N TO N
+           DISPLAY "dow " N " " STD-DATE-NAME
+
+           MOVE "DOY" TO STD-DATE-OP
+           MOVE 20241231 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           MOVE STD-DATE-N TO N
+           DISPLAY "doy " N
+
+           MOVE "ISO-WEEK" TO STD-DATE-OP
+           MOVE 20241230 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           MOVE STD-DATE-N TO N
+           DISPLAY "iso-week 2024-12-30 " N " of " STD-DATE-RESULT
+           MOVE 20210103 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           MOVE STD-DATE-N TO N
+           DISPLAY "iso-week 2021-01-03 " N " of " STD-DATE-RESULT
+
+           MOVE "EOM" TO STD-DATE-OP
+           MOVE 21000215 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "eom " STD-DATE-RESULT
+
+           MOVE "LEAP" TO STD-DATE-OP
+           MOVE 20000101 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "leap 2000 " STD-DATE-OK
+           MOVE 19000101 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "leap 1900 " STD-DATE-OK
+
+           MOVE "VALID" TO STD-DATE-OP
+           MOVE 20230229 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "valid 2023-02-29 " STD-DATE-OK
+
+           MOVE "TO-ISO" TO STD-DATE-OP
+           MOVE 19691120 TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "to-iso " STD-DATE-ISO
+
+           MOVE "FROM-ISO" TO STD-DATE-OP
+           MOVE "2026-12-19" TO STD-DATE-ISO
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "from-iso " STD-DATE-RESULT " " STD-DATE-OK
+           MOVE "2026-13-01" TO STD-DATE-ISO
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "from-iso bad " STD-DATE-RESULT " " STD-DATE-OK
+
+           MOVE "TODAY" TO STD-DATE-OP
+           CALL "STD-DATE" USING STD-DATE
+           MOVE "VALID" TO STD-DATE-OP
+           MOVE STD-DATE-RESULT TO STD-DATE-A
+           CALL "STD-DATE" USING STD-DATE
+           DISPLAY "today valid " STD-DATE-OK
+           STOP RUN.

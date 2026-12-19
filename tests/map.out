@@ -1,0 +1,9 @@
+put replaced=Y count=        2
+get ACME Y Acme Corp, Shelbyville        
+get INITECH N
+after del has ACME N
+filled count=      100 status=00
+get K0077 Y 0077
+over capacity status=FU count=      101
+iterated 0101
+cleared count=        0

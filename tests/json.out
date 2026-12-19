@@ -1,0 +1,35 @@
+parse 00 entries       18
+0 O $                        [        ]  
+1 O $.order                  [order   ]  
+2 N $.order.id               [id      ] 1042
+2 T $.order.paid             [paid    ] true
+2 S $.order.customer         [customer] Ana "Q" P<c3><a9>rez
+2 Z $.order.note             [note    ] null
+2 A $.order.lines            [lines   ]  
+3 O $.order.lines[0]         [        ]  
+4 S $.order.lines[0].sku     [sku     ] A-1
+4 N $.order.lines[0].qty     [qty     ] 2
+4 N $.order.lines[0].price   [price   ] 19.95
+3 O $.order.lines[1]         [        ]  
+4 S $.order.lines[1].sku     [sku     ] B-7
+4 N $.order.lines[1].qty     [qty     ] 1
+4 N $.order.lines[1].price   [price   ] -3.5e2
+2 A $.order.tags             [tags    ]  
+1 S $.emoji                  [emoji   ] <f0><9f><98><80>
+1 S $.esc                    [esc     ] a	b\c/
+
+get N -3.5e2     = -00350.00
+2 x price =  00039.90
+get missing NF
+size lines        2
+size order        6
+stringify 00
+{"order":{"id":1042,"paid":true,"customer":"Ana \"Q\" P<c3><a9>rez","note":null,"lines":[{"sku":"A-1","qty":2,"price":19.95},{"sku":"B-7","qty":1,"price":-3.5e2}],"tags":[]},"emoji":"<f0><9f><98><80>","esc":"a\tb\\c/\n"}
+built {"name":"cobstd","compilers":["GnuCOBOL","gcobol"],"version":0.1,"stable":false}
+built get 00 gcobol
+trailing comma SY at       13
+leading zero SY at        3
+unterminated SY
+missing colon SY
+bad literal SY
+scalar root 00 42

@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: GnuCOBOL 3.1 (Ubuntu 24.04)
+            image: ubuntu:24.04
+            packages: gnucobol3
+            compiler: gnucobol
+          - name: GnuCOBOL 3.2 (Ubuntu 26.04)
+            image: ubuntu:26.04
+            packages: gnucobol3
+            compiler: gnucobol
+          - name: gcobol 16 (Ubuntu 26.04)
+            image: ubuntu:26.04
+            packages: gcobol-16
+            compiler: gcobol
+    steps:
+      - name: Install compiler
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git python3 ca-certificates ${{ matrix.packages }}
+      - uses: actions/checkout@v4
+      - name: Get cobpkg
+        run: git clone --depth 1 https://github.com/iladin/cobpkg /tmp/cobpkg
+      - name: cobpkg test
+        run: python3 /tmp/cobpkg/cobpkg.py test -c ${{ matrix.compiler }} --junit junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-${{ matrix.compiler }}-${{ strategy.job-index }}
+          path: junit.xml

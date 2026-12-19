@@ -1,0 +1,15 @@
+split 00     4
+  [    5] <alpha >
+  [    4] <beta >
+  [    0] < >
+  [    5] <gamma >
+join <alpha | beta |  | gamma>    23
+replace <the cog sog on the mog>     3
+delete <cat sat on mat>     2
+find    10
+find dog     0
+count     3
+starts     1
+ends     1
+pad <000042  >
+bad op BO
