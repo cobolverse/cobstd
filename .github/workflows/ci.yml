@@ -24,7 +24,7 @@ jobs:
             gnucobol: false
             gcobol: "16"
             compiler: gcobol
-    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@shared-ci
+    uses: cobolverse/.github/.github/workflows/cobol-ci.yml@main
     with:
       name: ${{ matrix.name }}
       container: ${{ matrix.image }}
