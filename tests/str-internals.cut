@@ -1,0 +1,57 @@
+      *> cutlass suite: STD-STR's own paragraphs, tested directly.
+       TESTSUITE "STD-STR internals"
+       PROGRAM "../src/str.cbl"
+
+       BEFORE-EACH
+           MOVE SPACES TO STD-STR-TEXT STD-STR-ARG STD-STR-WITH
+           MOVE 0 TO STD-STR-TEXT-LEN STD-STR-ARG-LEN STD-STR-WITH-LEN
+           MOVE "00" TO STD-STR-STATUS
+
+       TESTCASE "a zero length means up to the last non-space"
+           MOVE "abc  " TO STD-STR-TEXT
+           MOVE "," TO STD-STR-ARG
+           PERFORM SET-LENGTHS
+           EXPECT W-TLEN TO BE 3
+           EXPECT W-ALEN TO BE 1
+
+       TESTCASE "an all-space ARG is one space, an all-space WITH is empty"
+           PERFORM SET-LENGTHS
+           EXPECT W-ALEN TO BE 1
+           EXPECT W-WLEN TO BE 0
+
+       TESTCASE "SPLIT keeps empty parts"
+           MOVE ",a,,b," TO STD-STR-TEXT
+           MOVE "," TO STD-STR-ARG
+           PERFORM SET-LENGTHS
+           PERFORM DO-SPLIT
+           EXPECT STD-STR-PART-COUNT TO BE 5
+           EXPECT STD-STR-PART-LEN(1) TO BE 0
+           EXPECT STD-STR-PART-TEXT(2) TO BE "a"
+           EXPECT STD-STR-PART-LEN(5) TO BE 0
+
+       TESTCASE "a multi-byte separator"
+           MOVE "a::b::c" TO STD-STR-TEXT
+           MOVE "::" TO STD-STR-ARG
+           PERFORM SET-LENGTHS
+           PERFORM DO-SPLIT
+           EXPECT STD-STR-PART-COUNT TO BE 3
+           EXPECT STD-STR-PART-TEXT(3) TO BE "c"
+
+       TESTCASE "REPLACE can grow the text"
+           MOVE "a-b" TO STD-STR-TEXT
+           MOVE "-" TO STD-STR-ARG
+           MOVE " minus " TO STD-STR-WITH
+           MOVE 7 TO STD-STR-WITH-LEN
+           PERFORM SET-LENGTHS
+           PERFORM DO-REPLACE
+           EXPECT STD-STR-RESULT TO BE "a minus b"
+           EXPECT STD-STR-RESULT-LEN TO BE 9
+           EXPECT STD-STR-POS TO BE 1
+
+       TESTCASE "FIND past the end finds nothing"
+           MOVE "abc" TO STD-STR-TEXT
+           MOVE "c" TO STD-STR-ARG
+           MOVE 4 TO STD-STR-START
+           PERFORM SET-LENGTHS
+           PERFORM DO-FIND
+           EXPECT STD-STR-POS TO BE 0

@@ -2,12 +2,12 @@
 
 **A standard library for COBOL**, written in COBOL and shipped as a
 [cobpkg](https://github.com/iladin/cobpkg) package: strings, dates, hash maps,
-sorting and JSON.
+sorting, JSON and regular expressions.
 
 ```toml
 # cobpkg.toml
 [dependencies]
-cobstd = { git = "https://github.com/iladin/cobstd", version = "^0.1" }
+cobstd = { git = "https://github.com/iladin/cobstd", version = "^0.2" }
 ```
 
 ```cobol
@@ -36,6 +36,7 @@ starts with its full reference.
 | `MAP` | `STD-MAP` | `PUT`, `GET`, `DEL`, `HAS`, `CLEAR`, `FIRST`/`NEXT` iteration: open addressing, any capacity |
 | `SORT` | `STD-SORT` | sort any table of fixed-length records in place, up to 8 keys, ascending or descending |
 | `JSON` | `STD-JSON` | `PARSE` (strict RFC 8259, `\uXXXX` and surrogate pairs to UTF-8), `GET` by path, `SIZE`, `STRINGIFY`, and `RESET`/`ADD`/`CLOSE` to build documents |
+| `REGEX` | `STD-REGEX` | `FIND` with capture groups, `MATCH` the whole text, `COUNT`, `REPLACE` with `$1`..`$9`; classes, `\d \w \s`, anchors, alternation, greedy and lazy `* + ? {m,n}`, case-insensitive flag |
 
 ## Examples
 
@@ -89,6 +90,24 @@ resize them.
            CALL "STD-SORT" USING STD-SORT EMPLOYEES
 ```
 
+**Regular expressions**
+
+```cobol
+           MOVE "REPLACE" TO STD-REGEX-OP
+           MOVE "(\w+)@([\w.]+)" TO STD-REGEX-PATTERN
+           MOVE "write to grace@navy.mil today" TO STD-REGEX-TEXT
+           MOVE "$1 at $2" TO STD-REGEX-WITH
+           CALL "STD-REGEX" USING STD-REGEX
+      *>   STD-REGEX-RESULT = "write to grace at navy.mil today"
+```
+
+`STD-REGEX` compiles the pattern to a Thompson NFA and matches it with a
+backtracking stack, so it has leftmost-first semantics like Perl, Python and
+Java. Its 64 test cases are generated with expected results from Python's
+`re` module (`tests/gen_regex.py`). The last pattern stays compiled between
+calls. It has no backreferences, lookaround or `\b`, and gives up with status
+`"TL"` after 5,000,000 steps rather than hang on a pattern like `(a+)+b`.
+
 **Build JSON**
 
 ```cobol
@@ -106,10 +125,10 @@ JSON numbers keep their exact text in `STD-JSON-VALUE`, and `GET` also
 converts them to `STD-JSON-NUMBER` (`S9(17)V9(9)`), exponents included. cobstd
 does this itself because `NUMVAL-F` disagrees across compilers.
 
-## Limits in v0.1
+## Limits
 
-Text inputs are up to 4,096 bytes (`STR`), 32,000 (`JSON` text) and 1,024
-(a JSON string). JSON nests 100 deep. Map keys are 64 bytes and values 256.
+Text inputs are up to 4,096 bytes (`STR`, `REGEX` text), 32,000 (`JSON`
+text), 1,024 (a JSON string) and 256 (a regex pattern). JSON nests 100 deep. Map keys are 64 bytes and values 256.
 Sort keys compare as bytes, which is right for `PIC X` and unsigned `PIC 9`.
 Each operation reports `"OV"` in its `STATUS` when it hits a limit, rather
 than truncating silently.
@@ -136,8 +155,7 @@ is milestone 7 on ourobol's roadmap, and ferrobol hasn't been tried.
 
 ## Not yet
 
-HTTP needs sockets, which standard COBOL doesn't have, and regex is next on
-the list.
+HTTP needs sockets, which standard COBOL doesn't have.
 
 ## Development
 
@@ -147,3 +165,7 @@ cobpkg test -c gcobol       # gcobol
 ```
 
 Each `tests/NAME.cbl` is a program whose output must match `tests/NAME.out`.
+Each `tests/NAME.cut` is a [cutlass](https://github.com/iladin/cutlass) suite
+that unit-tests a module's own paragraphs; `cobpkg test` runs them with the
+cutlass commit pinned in `cobpkg.toml`. `tests/regex.cbl` and `regex.out` are
+generated: edit `tests/regex.tmpl` or `tests/gen_regex.py` and rerun it.

@@ -1,0 +1,28 @@
+      *> cutlass suite: STD-DATE's calendar helpers.
+       TESTSUITE "STD-DATE internals"
+       PROGRAM "../src/date.cbl"
+
+       TESTCASE "February has 29 days in 2000 and 2024, 28 in 1900"
+           MOVE 2000 TO W-Y
+           MOVE 2 TO W-M
+           PERFORM DAYS-IN-MONTH
+           EXPECT W-DIM TO BE 29
+           MOVE 1900 TO W-Y
+           PERFORM DAYS-IN-MONTH
+           EXPECT W-DIM TO BE 28
+           MOVE 2024 TO W-Y
+           PERFORM DAYS-IN-MONTH
+           EXPECT W-DIM TO BE 29
+
+       TESTCASE "CHECK-DATE rejects day 31 of April"
+           MOVE 20250431 TO W-DATE-N
+           PERFORM CHECK-DATE
+           EXPECT W-OK TO BE "N"
+           MOVE 20250430 TO W-DATE-N
+           PERFORM CHECK-DATE
+           EXPECT W-OK TO BE "Y"
+
+       TESTCASE "dates before 1601 are out of range"
+           MOVE 16001231 TO W-DATE-N
+           PERFORM CHECK-DATE
+           EXPECT W-OK TO BE "N"

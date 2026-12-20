@@ -1,9 +1,12 @@
 [package]
 name = "cobstd"
-version = "0.1.0"
-description = "A standard library for COBOL: strings, dates, hash maps, sorting and JSON"
+version = "0.2.0"
+description = "A standard library for COBOL: strings, dates, hash maps, sorting, JSON and regular expressions"
 license = "MIT"
 format = "fixed"
 repository = "https://github.com/iladin/cobstd"
 
 [dependencies]
+
+[test]
+cutlass = { git = "https://github.com/iladin/cutlass", rev = "a47dd94048e5126cbe74d259cd2756dbedda0c6897245aead0e2dfe4b3ebebc8" }
