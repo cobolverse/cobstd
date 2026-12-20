@@ -1,13 +1,13 @@
 # cobstd
 
 **A standard library for COBOL**, written in COBOL and shipped as a
-[cobpkg](https://github.com/iladin/cobpkg) package: strings, dates, hash maps,
+[cobpkg](https://github.com/cobolverse/cobpkg) package: strings, dates, hash maps,
 sorting, JSON and regular expressions.
 
 ```toml
 # cobpkg.toml
 [dependencies]
-cobstd = { git = "https://github.com/iladin/cobstd", version = "^0.2" }
+cobstd = { git = "https://github.com/cobolverse/cobstd", version = "^0.2" }
 ```
 
 ```cobol
@@ -165,7 +165,7 @@ cobpkg test -c gcobol       # gcobol
 ```
 
 Each `tests/NAME.cbl` is a program whose output must match `tests/NAME.out`.
-Each `tests/NAME.cut` is a [cutlass](https://github.com/iladin/cutlass) suite
+Each `tests/NAME.cut` is a [cutlass](https://github.com/cobolverse/cutlass) suite
 that unit-tests a module's own paragraphs; `cobpkg test` runs them with the
 cutlass commit pinned in `cobpkg.toml`. `tests/regex.cbl` and `regex.out` are
 generated: edit `tests/regex.tmpl` or `tests/gen_regex.py` and rerun it.
