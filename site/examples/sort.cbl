@@ -1,0 +1,33 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. EX-SORT.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       COPY SORT OF COBSTD.
+      *>@data
+       01 STAFF.
+          05 FILLER PIC X(17) VALUE "ALVAREZ   SHOP090".
+          05 FILLER PIC X(17) VALUE "BAUER     LAB 095".
+          05 FILLER PIC X(17) VALUE "CHEN      SHOP070".
+          05 FILLER PIC X(17) VALUE "DIALLO    LAB 085".
+          05 FILLER PIC X(17) VALUE "EVANS     DOCK080".
+          05 FILLER PIC X(17) VALUE "FERREIRA  LAB 099".
+       01 REDEFINES STAFF.
+          05 PERSON PIC X(17) OCCURS 6.
+      *>@end
+       01 I PIC 9.
+       PROCEDURE DIVISION.
+      *>@ By department, then highest pay
+           MOVE 6 TO STD-SORT-COUNT
+           MOVE 17 TO STD-SORT-RECLEN
+           MOVE 2 TO STD-SORT-KEYS
+           MOVE 11 TO STD-SORT-KEY-POS(1)
+           MOVE 4 TO STD-SORT-KEY-LEN(1)
+           MOVE "A" TO STD-SORT-KEY-DIR(1)
+           MOVE 15 TO STD-SORT-KEY-POS(2)
+           MOVE 3 TO STD-SORT-KEY-LEN(2)
+           MOVE "D" TO STD-SORT-KEY-DIR(2)
+           CALL "STD-SORT" USING STD-SORT STAFF
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 6
+               DISPLAY PERSON(I)
+           END-PERFORM
+           STOP RUN.
