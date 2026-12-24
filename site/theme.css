@@ -1,0 +1,38 @@
+@font-face { font-family: Courier; src: url(fonts/courier-prime-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Courier; src: url(fonts/courier-prime-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Serif"; src: url(fonts/source-serif-4-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Serif"; src: url(fonts/source-serif-4-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: light;
+  --bg: #f1f0ea; --fg: #2a1a10; --dim: #6b5a4c; --tint: #e2ded0; --card: #fffdf4; --line: #cdc3ae; --accent: #8b2f1d; --on-accent: #fff;
+  --code-bg: #fffdf4; --code-fg: #2a1a10; --kw: #2a1a10; --str: #8b2f1d; --num: #1f5a7a; --com: #7a6b5c; --mark: #f4e3b0;
+  --display: "Source Serif", Georgia, serif; --body: "Source Serif", Georgia, serif; --type: Courier, "Courier New", monospace;
+}
+.hero { padding-block: 1.5rem 2.5rem; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5.6rem); letter-spacing: -.025em; line-height: 1; max-width: 13ch; }
+
+/* The cabinet: six oak drawers with brass label holders. */
+.cabinet { background: repeating-linear-gradient(91deg, #0000 0 7px, #3a1c0a14 7px 9px, #0000 9px 23px, #ffd9a010 23px 25px), linear-gradient(#7d4a24, #5e3417); padding-block: 1.6rem; border-block: 6px solid #44240f; }
+#drawers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
+.drawer { background: repeating-linear-gradient(90deg, #0000 0 11px, #3a1c0a18 11px 12px), linear-gradient(#a5673a, #8a5129); border: 2px solid #44240f; border-radius: 4px; box-shadow: inset 0 2px #d59a6455, 0 3px 5px #0005; padding: 1rem .9rem .9rem; cursor: pointer; display: grid; justify-items: center; gap: .8rem; font: inherit; transition: transform .2s, box-shadow .2s; }
+.drawer .label { background: #fbf4df; color: #2a1a10; border: 5px solid #cfa143; border-radius: 3px; width: 100%; padding: .45rem .2rem .3rem; font: 700 1.15rem/1.1 var(--type); text-align: center; }
+.drawer .label small { display: block; font: 400 .82rem/1.2 var(--type); }
+.drawer::after { content: ""; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe49a, #b98727 60%, #7a5313); box-shadow: 0 3px 4px #0006; }
+.drawer:hover { filter: brightness(1.07); }
+.drawer[aria-selected="true"] { transform: translateY(12px) scale(1.04); box-shadow: 0 16px 18px #0008; }
+.drawer:focus-visible { outline-color: #ffe49a; }
+
+#card { padding-block: 3rem 0; outline: 0; }
+.main { background: #fffdf4; border: 1px solid var(--line); box-shadow: 0 2px 7px #0002; padding: 2rem clamp(1.1rem, 4vw, 3rem) 1.4rem; background-image: linear-gradient(90deg, #0000 clamp(3rem, 9vw, 7rem), #d9776a88 clamp(3rem, 9vw, 7rem) calc(clamp(3rem, 9vw, 7rem) + 1px), #0000 0); }
+.main > * { margin-left: clamp(2.6rem, 7vw, 5.4rem); }
+.main h2 { font: 700 clamp(1.6rem, 3.4vw, 2.4rem) var(--type); }
+.main .sub { font: 1.05rem/1.5 var(--type); margin: .5rem 0 1rem clamp(2.6rem, 7vw, 5.4rem); }
+.main details { font-size: .98rem; } .main summary { cursor: pointer; padding: .4rem 0; color: var(--accent); }
+.main pre { font-size: .82rem; line-height: 1.5; overflow: auto; margin: .4rem 0 1rem; }
+.eg { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 2rem; margin-top: 2.4rem; align-items: start; }
+.eg h3 { grid-column: 1 / -1; margin-bottom: .7rem; font-size: 1.35rem; }
+.eg .out { font: 700 1.05rem/1.5 var(--type); white-space: pre; overflow: auto; margin: 0; padding: .9rem 1.2rem; background: #fffdf4 repeating-linear-gradient(#0000 0 calc(1.5em - 1px), #a8c6da88 calc(1.5em - 1px) 1.5em) 0 .9rem; border: 1px solid var(--line); box-shadow: 0 2px 5px #0002; }
+.oak { background: #2a1a10; color: #f6ecd9; --link: #f0c561; --tint: #4a3222; }
+.oak .pane { color: var(--code-fg); }
+@media (max-width: 860px) { #drawers { grid-template-columns: repeat(3, minmax(0, 1fr)); } .eg { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
+@media (max-width: 420px) { .drawer { padding-inline: .5rem; } }

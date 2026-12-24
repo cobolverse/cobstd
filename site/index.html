@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobstd: a standard library for COBOL</title>
+<meta name="description" content="Strings, dates, hash maps, sorting, JSON and regular expressions for COBOL, written in COBOL. Works on GnuCOBOL and gcobol.">
+<meta property="og:title" content="cobstd: a standard library for COBOL">
+<meta property="og:description" content="Strings, dates, hash maps, sorting, JSON and regular expressions, written in COBOL.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%236b3d1e'/><rect x='6' y='9' width='20' height='9' fill='%23fbf4df' stroke='%23d8a93f' stroke-width='2'/><circle cx='16' cy='24' r='3' fill='%23d8a93f'/></svg>">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="skip" href="#card">Skip to the catalogue</a>
+<header class="wrap top">
+  <a class="name" href="./">cobstd</a>
+  <a class="opt" href="#same">How calls work</a>
+  <a class="opt" href="#use">Use it</a>
+  <a href="https://github.com/cobolverse/cobstd">GitHub</a>
+</header>
+<main>
+<div class="wrap hero">
+  <h1>A standard library for COBOL</h1>
+  <p class="lead">Six modules, written in COBOL. The same calls work on GnuCOBOL and on gcobol. Open a drawer.</p>
+</div>
+<div class="cabinet"><div class="wrap" id="drawers" role="tablist" aria-label="Modules"></div></div>
+<div class="wrap" id="card" role="tabpanel" tabindex="-1"></div>
+<section id="same">
+  <div class="wrap cols">
+    <div><h2>Every module is called the same way</h2>
+      <p><code>COPY</code> declares one record. Set its <code>OP</code> and its inputs, <code>CALL</code> the program with the record, and read the answer and the <code>STATUS</code> out of the same record.</p>
+      <p>There are no pointers and no compiler extensions. When something doesn't fit, the status is <code>"OV"</code>. Nothing is cut short in silence.</p></div>
+    <div><h2>Tables that grow</h2>
+      <p>The map has 1,009 slots and the JSON document 500 entries. If you need more, replace the number when you copy it:</p>
+      <div class="pane"><pre id="grow"></pre></div></div>
+  </div>
+</section>
+<section id="use" class="oak">
+  <div class="wrap cols">
+    <div><h2>Use it</h2>
+      <p>cobstd is a <a href="https://cobolverse.github.io/cobpkg/">cobpkg</a> package. cobpkg fetches it, finds the copybooks and links the programs.</p>
+      <p>Without cobpkg, compile the files in <code>src/</code> with your program and put the ones in <code>copy/</code> where your compiler looks for <code>COBSTD</code>.</p></div>
+    <div class="pane"><pre>cobpkg new invoices
+cd invoices
+cobpkg add cobstd \
+  --git https://github.com/cobolverse/cobstd --branch main
+cobpkg run</pre></div>
+  </div>
+</section>
+</main>
+<footer class="end"><div class="wrap">
+  <p>Part of <a href="https://cobolverse.github.io/">cobolverse</a>. The examples were compiled and run with GnuCOBOL when this page was built. <span class="dim">Built from <a data-commit></a>.</span></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

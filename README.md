@@ -1,5 +1,7 @@
 # cobstd
 
+**[cobolverse.github.io/cobstd](https://cobolverse.github.io/cobstd/)**: every module, with examples and what they print.
+
 **A standard library for COBOL**, written in COBOL and shipped as a
 [cobpkg](https://github.com/cobolverse/cobpkg) package: strings, dates, hash maps,
 sorting, JSON and regular expressions.
